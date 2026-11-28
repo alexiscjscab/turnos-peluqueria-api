@@ -1,0 +1,12 @@
+**/bin/
+**/obj/
+**/.vs/
+**/.env*
+!**/.env.example
+**/*.user
+**/*.suo
+**/TestResults/
+**/publish/
+**/*.log
+**/appsettings.*.json
+.git/

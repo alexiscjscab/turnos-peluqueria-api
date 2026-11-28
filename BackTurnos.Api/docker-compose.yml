@@ -1,0 +1,45 @@
+name: webapplication1
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: BackTurnos.Api/Dockerfile
+    environment:
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__DefaultConnection: Server=db,1433;Database=SalonTurnos;User Id=sa;Password=${SA_PASSWORD};Encrypt=True;TrustServerCertificate=True
+      Jwt__Key: ${JWT_KEY}
+      Salon__TimeZone: ${SALON_TIME_ZONE:-America/Argentina/Buenos_Aires}
+      Cors__AllowedOrigins__0: ${FRONTEND_ORIGIN:-http://localhost:3000}
+      Owner__Email: ${OWNER_EMAIL:-}
+      Owner__Password: ${OWNER_PASSWORD:-}
+      Owner__Name: ${OWNER_NAME:-Dueño}
+      Email__SmtpHost: ${SMTP_HOST:-}
+      Email__SmtpPort: ${SMTP_PORT:-587}
+      Email__SmtpUsername: ${SMTP_USERNAME:-}
+      Email__SmtpPassword: ${SMTP_PASSWORD:-}
+      Email__From: ${EMAIL_FROM:-}
+      Email__EnableSsl: ${EMAIL_ENABLE_SSL:-true}
+      Email__PublicBaseUrl: ${PUBLIC_BASE_URL:-}
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${SA_PASSWORD}
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserver-data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$${MSSQL_SA_PASSWORD}\" -C -Q 'SELECT 1' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 30s
+volumes:
+  sqlserver-data:

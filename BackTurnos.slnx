@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="BackTurnos.Api/BackTurnos.Api.csproj" />
+  <Project Path="BackTurnos.Application/BackTurnos.Application.csproj" />
+  <Project Path="BackTurnos.Infrastructure/BackTurnos.Infrastructure.csproj" />
+  <Project Path="BackTurnos.Tests/BackTurnos.Tests.csproj" />
+</Solution>

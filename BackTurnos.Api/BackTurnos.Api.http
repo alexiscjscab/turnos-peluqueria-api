@@ -1,0 +1,11 @@
+@BackTurnos_HostAddress = http://localhost:8080
+
+GET {{BackTurnos_HostAddress}}/health
+
+###
+
+GET {{BackTurnos_HostAddress}}/swagger/v1/swagger.json
+
+###
+
+GET {{BackTurnos_HostAddress}}/api/public/services
